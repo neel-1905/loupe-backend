@@ -9,6 +9,8 @@ model User {
   sessions      Session[]
   accounts      Account[]
 
+  ownedBusiness Business? @relation("BusinessOwner")
+
   @@unique([email])
   @@map("user")
 }
