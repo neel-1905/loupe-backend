@@ -4,9 +4,10 @@ import { AppService } from './app.service';
 import { AuthModule } from '@thallesp/nestjs-better-auth';
 import { auth } from '@/lib/auth';
 import { PrismaModule } from '@/modules/prisma/prisma.module';
+import { UserModule } from './modules/user/user.module';
 
 @Module({
-  imports: [AuthModule.forRoot({ auth }), PrismaModule],
+  imports: [AuthModule.forRoot({ auth }), PrismaModule, UserModule],
   controllers: [AppController],
   providers: [AppService],
 })

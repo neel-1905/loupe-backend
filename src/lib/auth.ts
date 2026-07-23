@@ -17,7 +17,7 @@ const authConfig: BetterAuthOptions = {
   }),
   emailAndPassword: {
     enabled: true,
-    autoSignIn: false,
+    autoSignIn: true,
   },
   user: {
     modelName: 'user',
