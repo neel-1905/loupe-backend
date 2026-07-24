@@ -9,10 +9,14 @@ import { CreateBusinessDto } from './dto/create-business.dto';
 import { UpdateBusinessDto } from './dto/update-business.dto';
 import { GetBusinessesQueryDto } from './dto/get-businesses-query.dto';
 import { Prisma } from '@/generated/prisma/client';
+import { BusinessContextService } from './business-context.service';
 
 @Injectable()
 export class BusinessService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly businessContext: BusinessContextService,
+  ) {}
 
   async createBusiness(userId: string, dto: CreateBusinessDto) {
     const existingBusiness = await this.prisma.business.findUnique({
@@ -37,13 +41,7 @@ export class BusinessService {
   }
 
   async getMyBusiness(userId: string) {
-    const business = await this.prisma.business.findUnique({
-      where: { ownerId: userId },
-    });
-
-    if (!business) {
-      throw new NotFoundException('No business found for this account.');
-    }
+    const business = await this.businessContext.getOwnedBusiness(userId);
 
     if (business.isBlocked) {
       throw new ForbiddenException('This business account has been suspended.');
@@ -56,16 +54,10 @@ export class BusinessService {
   }
 
   async updateMyBusiness(userId: string, dto: UpdateBusinessDto) {
-    const business = await this.prisma.business.findUnique({
-      where: { ownerId: userId },
-    });
-
-    if (!business) {
-      throw new NotFoundException('Business not found.');
-    }
+    const business = await this.businessContext.getOwnedBusiness(userId);
 
     const updatedBusiness = await this.prisma.business.update({
-      where: { ownerId: userId },
+      where: { ownerId: business.id },
       data: { ...dto },
     });
 

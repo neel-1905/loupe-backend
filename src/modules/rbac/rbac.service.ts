@@ -7,10 +7,14 @@ import {
 import { PrismaService } from '../prisma/prisma.service';
 import { CreateRoleDto } from './dto/create-role.dto';
 import { UpdateRoleDto } from './dto/update-role.dto';
+import { BusinessContextService } from '../business/business-context.service';
 
 @Injectable()
 export class RbacService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly businessContext: BusinessContextService,
+  ) {}
 
   async getAllPermissions() {
     const permissions = await this.prisma.permission.findMany({
@@ -24,13 +28,7 @@ export class RbacService {
   }
 
   async getRolesByBusiness(userId: string) {
-    const business = await this.prisma.business.findUnique({
-      where: { ownerId: userId },
-    });
-
-    if (!business) {
-      throw new NotFoundException('Business account not found.');
-    }
+    const business = await this.businessContext.getOwnedBusiness(userId);
 
     const roles = await this.prisma.role.findMany({
       where: {
@@ -53,13 +51,7 @@ export class RbacService {
   }
 
   async createRole(userId: string, dto: CreateRoleDto) {
-    const business = await this.prisma.business.findUnique({
-      where: { ownerId: userId },
-    });
-
-    if (!business) {
-      throw new NotFoundException('Business account not found.');
-    }
+    const business = await this.businessContext.getOwnedBusiness(userId);
 
     const existingRole = await this.prisma.role.findFirst({
       where: {
@@ -105,13 +97,7 @@ export class RbacService {
   }
 
   async updateRole(userId: string, roleId: string, dto: UpdateRoleDto) {
-    const business = await this.prisma.business.findUnique({
-      where: { ownerId: userId },
-    });
-
-    if (!business) {
-      throw new NotFoundException('Business account not found.');
-    }
+    const business = await this.businessContext.getOwnedBusiness(userId);
 
     const role = await this.prisma.role.findFirst({
       where: { id: roleId, businessId: business.id },
@@ -161,13 +147,7 @@ export class RbacService {
   }
 
   async deleteRole(userId: string, roleId: string) {
-    const business = await this.prisma.business.findUnique({
-      where: { ownerId: userId },
-    });
-
-    if (!business) {
-      throw new NotFoundException('Business account not found.');
-    }
+    const business = await this.businessContext.getOwnedBusiness(userId);
 
     const role = await this.prisma.role.findFirst({
       where: { id: roleId, businessId: business.id },
