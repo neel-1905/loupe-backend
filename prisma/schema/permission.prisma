@@ -1,0 +1,12 @@
+model Permission {
+  id          String           @id @default(uuid())
+  code        String           @unique // e.g. "inventory.read", "sales.create"
+  module      String           // e.g. "INVENTORY", "SALES"
+  description String?
+
+  roles       RolePermission[]
+
+  createdAt   DateTime         @default(now())
+
+  @@map("permissions")
+}

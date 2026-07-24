@@ -1,0 +1,22 @@
+enum SystemRole {
+  SUPER_ADMIN
+  USER
+}
+
+model Role {
+  id          String           @id @default(uuid())
+  name        String           // e.g. "Manager", "Staff", "Accountant"
+  isSystem    Boolean          @default(false) // true for default templates (Manager, Staff)
+  businessId  String?          // null for system default roles; set for custom business roles
+  business    Business?        @relation(fields: [businessId], references: [id], onDelete: Cascade)
+
+  permissions RolePermission[]
+
+  staff       BranchStaff[]
+
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+
+  @@unique([businessId, name])
+  @@map("roles")
+}

@@ -9,7 +9,11 @@ model User {
   sessions      Session[]
   accounts      Account[]
 
+  systemRole  SystemRole  @default(USER)
+
   ownedBusiness Business? @relation("BusinessOwner")
+
+  staffAssignments BranchStaff[]
 
   @@unique([email])
   @@map("user")

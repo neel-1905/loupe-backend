@@ -12,6 +12,9 @@ model Business {
   ownerId      String   @unique
   owner        User     @relation("BusinessOwner", fields: [ownerId], references: [id], onDelete: Restrict)
 
+  roles       Role[]
+  branches    Branch[]
+
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 

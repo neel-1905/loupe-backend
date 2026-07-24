@@ -3,7 +3,7 @@ import { BusinessService } from './business.service';
 import { ToggleBlockBusinessDto } from './dto/toggle-block-business.dto';
 import { GetBusinessesQueryDto } from './dto/get-businesses-query.dto';
 
-@Controller()
+@Controller('super-admin/business')
 export class SuperAdminBusinessController {
   constructor(private readonly businessService: BusinessService) {}
 

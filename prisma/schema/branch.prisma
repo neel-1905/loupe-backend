@@ -1,0 +1,17 @@
+model Branch {
+  id         String        @id @default(uuid())
+  name       String
+  code       String
+  address    String?
+  phone      String?
+
+  businessId String
+  business   Business      @relation(fields: [businessId], references: [id], onDelete: Cascade)
+
+  staff      BranchStaff[]
+
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+
+  @@map("branches")
+}
