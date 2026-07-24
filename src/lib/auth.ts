@@ -21,6 +21,14 @@ const authConfig: BetterAuthOptions = {
   },
   user: {
     modelName: 'user',
+    additionalFields: {
+      systemRole: {
+        type: 'string',
+      },
+      isBusinessOwner: {
+        type: 'boolean',
+      },
+    },
   },
   trustedOrigins: [
     process.env.BETTER_AUTH_URL!,

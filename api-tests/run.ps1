@@ -17,7 +17,7 @@ $shopid= $env:SHOP_ID
 function authApi {
     curl.exe -s -b $cookieJar -c $cookieJar `
             -H "Content-Type: application/json" `
-            -H "Origin: $BASE_URL" `
+            -H "Origin: $base" `
             @Args
 }
 

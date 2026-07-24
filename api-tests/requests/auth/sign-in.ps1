@@ -1,1 +1,1 @@
-authApi -X POST $env:BASE_URL/api/auth/sign-in/email -d "@$PSScriptRoot\sign-in.json" | json
+authApi -X POST $base/api/auth/sign-in/email -d "@$PSScriptRoot\sign-in.json" | json

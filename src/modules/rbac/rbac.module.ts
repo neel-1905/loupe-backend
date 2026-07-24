@@ -8,5 +8,6 @@ import { BusinessModule } from '../business/business.module';
   imports: [PrismaModule, BusinessModule],
   controllers: [RbacController],
   providers: [RbacService],
+  exports: [RbacService],
 })
 export class RbacModule {}

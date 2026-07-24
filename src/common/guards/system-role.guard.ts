@@ -31,6 +31,8 @@ export class SystemRoleGuard implements CanActivate {
       throw new UnauthorizedException('User not authenticated.');
     }
 
+    console.log('system role', user.systemRole);
+
     if (!requiredRoles.includes(user.systemRole)) {
       throw new ForbiddenException(
         `This endpoint requires one of the following system roles: ${requiredRoles.join(', ')}`,

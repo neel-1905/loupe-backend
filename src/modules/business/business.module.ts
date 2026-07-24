@@ -8,7 +8,7 @@ import { BusinessContextService } from './business-context.service';
 @Module({
   controllers: [BusinessController, SuperAdminBusinessController],
   providers: [BusinessService, BusinessContextService],
-  exports: [BusinessService],
+  exports: [BusinessService, BusinessContextService],
   imports: [PrismaModule],
 })
 export class BusinessModule {}
