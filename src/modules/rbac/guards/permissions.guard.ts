@@ -14,14 +14,14 @@ import { PrismaService } from '../../prisma/prisma.service';
 
 // Import Prisma namespace and types from your generated path
 import { Prisma } from '@/generated/prisma/client';
+import { BusinessContextService } from '@/modules/business/business-context.service';
 
 export interface AuthenticatedUser {
   id: string;
   email: string;
   systemRole: SystemRole;
 
-  businessId: string | null;
-  isBusinessOwner: boolean;
+  businessId: string;
 }
 
 export interface RequestWithUser extends Request {
@@ -48,6 +48,7 @@ export class PermissionsGuard implements CanActivate {
   constructor(
     private readonly reflector: Reflector,
     private readonly prisma: PrismaService,
+    private readonly businessContextService: BusinessContextService,
   ) {}
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
@@ -71,8 +72,11 @@ export class PermissionsGuard implements CanActivate {
       return true;
     }
 
-    // 2. Business Owners bypass branch-specific checks
-    if (user.isBusinessOwner) {
+    const business = await this.businessContextService.getBusinessForUser(
+      user.businessId,
+    );
+
+    if (business.ownerId === user.id) {
       return true;
     }
 

@@ -7,6 +7,7 @@ import { PrismaModule } from '@/modules/prisma/prisma.module';
 import { UserModule } from './modules/user/user.module';
 import { BusinessModule } from './modules/business/business.module';
 import { RbacModule } from './modules/rbac/rbac.module';
+import { BranchModule } from './modules/branch/branch.module';
 
 @Module({
   imports: [
@@ -15,6 +16,7 @@ import { RbacModule } from './modules/rbac/rbac.module';
     UserModule,
     BusinessModule,
     RbacModule,
+    BranchModule,
   ],
   controllers: [AppController],
   providers: [AppService],

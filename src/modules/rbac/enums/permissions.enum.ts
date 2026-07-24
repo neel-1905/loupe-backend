@@ -24,6 +24,7 @@ export enum PermissionCode {
   BRANCH_CREATE = 'branch.create',
   BRANCH_READ = 'branch.read',
   BRANCH_UPDATE = 'branch.update',
+  BRANCH_DELETE = 'branch.delete',
 
   // Inventory
   INVENTORY_READ = 'inventory.read',

@@ -15,7 +15,7 @@ import { BusinessContextService } from './business-context.service';
 export class BusinessService {
   constructor(
     private readonly prisma: PrismaService,
-    private readonly businessContext: BusinessContextService,
+    private readonly businessContextService: BusinessContextService,
   ) {}
 
   async createBusiness(userId: string, dto: CreateBusinessDto) {
@@ -41,7 +41,8 @@ export class BusinessService {
   }
 
   async getMyBusiness(userId: string) {
-    const business = await this.businessContext.getOwnedBusiness(userId);
+    const business =
+      await this.businessContextService.getBusinessForUser(userId);
 
     if (business.isBlocked) {
       throw new ForbiddenException('This business account has been suspended.');
@@ -54,7 +55,8 @@ export class BusinessService {
   }
 
   async updateMyBusiness(userId: string, dto: UpdateBusinessDto) {
-    const business = await this.businessContext.getOwnedBusiness(userId);
+    const business =
+      await this.businessContextService.getBusinessForUser(userId);
 
     const updatedBusiness = await this.prisma.business.update({
       where: { ownerId: business.id },

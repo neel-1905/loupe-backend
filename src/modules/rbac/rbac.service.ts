@@ -13,7 +13,7 @@ import { BusinessContextService } from '../business/business-context.service';
 export class RbacService {
   constructor(
     private readonly prisma: PrismaService,
-    private readonly businessContext: BusinessContextService,
+    private readonly businessContextService: BusinessContextService,
   ) {}
 
   async getAllPermissions() {
@@ -28,7 +28,8 @@ export class RbacService {
   }
 
   async getRolesByBusiness(userId: string) {
-    const business = await this.businessContext.getOwnedBusiness(userId);
+    const business =
+      await this.businessContextService.getBusinessForUser(userId);
 
     const roles = await this.prisma.role.findMany({
       where: {
@@ -51,8 +52,8 @@ export class RbacService {
   }
 
   async createRole(userId: string, dto: CreateRoleDto) {
-    const business = await this.businessContext.getOwnedBusiness(userId);
-
+    const business =
+      await this.businessContextService.getBusinessForUser(userId);
     const existingRole = await this.prisma.role.findFirst({
       where: {
         businessId: business.id,
@@ -97,7 +98,8 @@ export class RbacService {
   }
 
   async updateRole(userId: string, roleId: string, dto: UpdateRoleDto) {
-    const business = await this.businessContext.getOwnedBusiness(userId);
+    const business =
+      await this.businessContextService.getBusinessForUser(userId);
 
     const role = await this.prisma.role.findFirst({
       where: { id: roleId, businessId: business.id },
@@ -147,7 +149,8 @@ export class RbacService {
   }
 
   async deleteRole(userId: string, roleId: string) {
-    const business = await this.businessContext.getOwnedBusiness(userId);
+    const business =
+      await this.businessContextService.getBusinessForUser(userId);
 
     const role = await this.prisma.role.findFirst({
       where: { id: roleId, businessId: business.id },

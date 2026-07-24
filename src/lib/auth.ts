@@ -25,9 +25,6 @@ const authConfig: BetterAuthOptions = {
       systemRole: {
         type: 'string',
       },
-      isBusinessOwner: {
-        type: 'boolean',
-      },
     },
   },
   trustedOrigins: [
